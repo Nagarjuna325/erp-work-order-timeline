@@ -1,0 +1,74 @@
+/* src/styles.scss */
+
+@use "styles/variables" as *;
+@import "@ng-select/ng-select/themes/default.theme.css";
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+body {
+  font-family: $font-main;
+  margin: 0;
+  background-color: #f4f7fe;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Datepicker popup renders in body (container="body"), so styles must be global. */
+.work-order-datepicker ngb-datepicker.dropdown-menu,
+ngb-datepicker.dropdown-menu.work-order-datepicker {
+  z-index: 2000;
+}
+
+.work-order-datepicker .ngb-dp-header {
+  display: block !important;
+}
+
+.work-order-datepicker .ngb-dp-navigation {
+  display: flex !important;
+  align-items: center;
+}
+
+.work-order-datepicker .ngb-dp-navigation-select {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.work-order-datepicker .ngb-dp-navigation-select select {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+  min-width: 92px;
+  height: 28px;
+  border: 1px solid rgba(200, 207, 233, 0.5);
+  border-radius: 4px;
+  background: #fff;
+  color: rgba(3, 9, 41, 1);
+  font-size: 12px;
+}
+
+/* Keep month/year selectors visible in ng-bootstrap datepicker popup. */
+ngb-datepicker .ngb-dp-header {
+  display: block !important;
+}
+
+ngb-datepicker .ngb-dp-header ngb-datepicker-navigation {
+  display: flex !important;
+  align-items: center;
+}
+
+ngb-datepicker .ngb-dp-header .ngb-dp-navigation-select {
+  display: flex !important;
+  align-items: center;
+}
+
+ngb-datepicker .ngb-dp-header .ngb-dp-navigation-select select {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+  -webkit-appearance: auto;
+  appearance: auto;
+}

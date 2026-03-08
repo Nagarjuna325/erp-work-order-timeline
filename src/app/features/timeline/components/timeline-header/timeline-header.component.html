@@ -1,0 +1,16 @@
+<header class="timeline-header">
+  <h1 class="title">Work Orders</h1>
+
+  <div class="controls-row">
+    <div class="timescale-row">
+      <span class="label">Timescale</span>
+      <app-timescale-select
+        [value]="timescale"
+        [options]="timescaleOptions"
+        (valueChange)="onTimescaleChange($event)"
+      ></app-timescale-select>
+    </div>
+
+    <button class="today-btn" type="button" (click)="onTodayClick()">Today</button>
+  </div>
+</header>

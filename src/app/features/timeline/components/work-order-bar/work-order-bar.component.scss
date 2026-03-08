@@ -1,0 +1,59 @@
+@use "../../../../../styles/variables" as *;
+
+.work-order-bar {
+  position: absolute;
+  top: 11px;
+  height: $work-order-height;
+  border-radius: $radius-md;
+  background-color: rgba(237, 238, 255, 1);
+  border: 1px solid rgba(222, 224, 255, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  box-shadow: 0 0 1px rgba(222, 224, 255, 1);
+  overflow: hidden;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  z-index: 20;
+}
+
+.work-order-bar:hover {
+  box-shadow: 0 4px 10px rgba(151, 162, 205, 0.28);
+  transform: translateY(-1px);
+  z-index: 40;
+}
+
+.work-order-bar:has(.order-actions.is-open) {
+  z-index: 1200;
+}
+
+.work-order-bar.menu-open {
+  overflow: visible;
+}
+
+.work-order-bar app-status-badge,
+.work-order-bar app-order-actions-menu {
+  flex: 0 0 auto;
+}
+
+.order-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: $text-strong;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.work-order-bar.is-compact {
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.work-order-bar.is-tiny {
+  justify-content: flex-end;
+  padding-right: 6px;
+  padding-left: 4px;
+}

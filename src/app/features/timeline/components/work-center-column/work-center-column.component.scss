@@ -1,0 +1,45 @@
+@use "../../../../../styles/variables" as *;
+
+.work-center-column {
+  border-left: 1px solid $grid-line;
+  background: $surface-white;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.column-header {
+  height: 30px;
+  border-top: 1px solid $grid-line;
+  border-bottom: 1px solid $grid-line;
+  padding: 7px 16px;
+  color: $text-muted;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.work-center-row {
+  height: $row-height;
+  border-bottom: 1px solid $grid-line;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  color: $text-strong;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.work-center-row:hover {
+  background-color: $primary-blue-100;
+}
+
+.work-center-row.is-hovered {
+  background-color: rgba(227, 229, 255, 0.55);
+}
+
+.work-center-column::after {
+  content: "";
+  display: block;
+  height: var(--grid-fill-height, 240px);
+  background-color: $surface-white;
+}

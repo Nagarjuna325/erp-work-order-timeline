@@ -1,0 +1,213 @@
+@use "../../../../../styles/variables" as *;
+
+.panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(242, 244, 251, 0.62);
+  display: flex;
+  justify-content: flex-end;
+  animation: panel-backdrop-fade-in 160ms ease;
+}
+
+.panel {
+  position: relative;
+  width: 420px;
+  max-width: 92vw;
+  height: 100%;
+  background: $surface-white;
+  border-left: 0;
+  box-shadow:
+    -14px 0 34px -24px rgba(151, 162, 205, 0.58),
+    -4px 0 12px -10px rgba(151, 162, 205, 0.36);
+  display: flex;
+  flex-direction: column;
+  animation: panel-slide-in 180ms ease;
+}
+
+.panel-header {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid $grid-line;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  color: $text-strong;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.panel-header p {
+  margin: 6px 0 0;
+  color: $text-muted;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.panel-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.btn-cancel,
+.btn-primary {
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-cancel {
+  background: $surface-white;
+  border-color: $border-light;
+  color: $text-muted;
+}
+
+.btn-primary {
+  background: $primary-blue;
+  color: #fff;
+}
+
+.panel-form {
+  padding: 14px 16px;
+  overflow: auto;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  color: $text-muted;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  height: 40px;
+  border: 1px solid $border-light;
+  border-radius: 5px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: $text-strong;
+  background: #fff;
+}
+
+.date-input-wrap {
+  position: relative;
+}
+
+.date-input-wrap button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: $text-muted;
+  width: 24px;
+  height: 24px;
+}
+
+.calendar-popup {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 60;
+  background: #fff;
+  border: 1px solid $border-light;
+  border-radius: 8px;
+  box-shadow: 1px 2.5px 8px rgba(200, 207, 233, 0.35);
+  overflow: hidden;
+}
+
+.calendar-popup-header {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid $border-light;
+  background: #fff;
+}
+
+.calendar-popup-header select {
+  height: 30px;
+  border: 1px solid $border-light;
+  border-radius: 5px;
+  background: #fff;
+  color: $text-strong;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 8px;
+}
+
+:host ::ng-deep .calendar-popup ngb-datepicker {
+  border: 0;
+}
+
+.field-error {
+  margin-top: 4px;
+  color: #c2252c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+:host ::ng-deep .ng-select .ng-select-container {
+  height: 40px;
+  min-height: 40px;
+  border: 1px solid $border-light;
+  border-radius: 5px;
+  font-size: 14px;
+  color: $text-strong;
+}
+
+:host ::ng-deep .ng-select .ng-value-container {
+  display: flex;
+  align-items: center;
+}
+
+:host ::ng-deep .ng-select .ng-option {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+}
+
+@keyframes panel-backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panel-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    max-width: 100vw;
+    width: 100vw;
+  }
+
+  .panel-header h2 {
+    font-size: 24px;
+  }
+}

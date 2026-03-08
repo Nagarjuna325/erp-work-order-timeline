@@ -1,0 +1,56 @@
+@use "../../../../styles/variables" as *;
+
+.order-actions {
+  position: relative;
+  display: inline-flex;
+  z-index: 60;
+}
+
+.order-actions.is-open {
+  z-index: 1000;
+}
+
+.menu-trigger {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  background: transparent;
+  color: $text-muted;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.menu-trigger:hover {
+  background-color: $primary-blue-100;
+  color: $primary-blue;
+}
+
+.menu-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 120px;
+  background: $surface-white;
+  border: 1px solid $border-light;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-soft;
+  z-index: 2000;
+  overflow: hidden;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu-panel button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: $text-strong;
+}
+
+.menu-panel button:hover {
+  background-color: $primary-blue-100;
+}

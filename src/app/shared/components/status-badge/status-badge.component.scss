@@ -1,0 +1,33 @@
+@use "../../../../styles/variables" as *;
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: $status-pill-height;
+  padding: 0 10px;
+  border-radius: $radius-sm;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.status-open {
+  color: $status-open;
+  background-color: $status-open-bg;
+}
+
+.status-in-progress {
+  color: $status-progress;
+  background-color: $status-progress-bg;
+}
+
+.status-complete {
+  color: $status-complete;
+  background-color: $status-complete-bg;
+}
+
+.status-blocked {
+  color: $status-blocked;
+  background-color: $status-blocked-bg;
+}

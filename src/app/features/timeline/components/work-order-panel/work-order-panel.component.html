@@ -1,0 +1,140 @@
+<div class="panel-backdrop" *ngIf="open" (click)="onBackdropClick()">
+  <aside
+    class="panel"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Work Order Details"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="panel-header">
+      <div>
+        <h2>Work Order Details</h2>
+        <p>Specify the dates, name and status for this order</p>
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
+        <button type="button" class="btn-primary" (click)="onSubmit()">{{ submitLabel }}</button>
+      </div>
+    </header>
+
+    <form class="panel-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="field">
+        <label>Work Order Name</label>
+        <input type="text" formControlName="name" />
+        <div class="field-error" *ngIf="submittedAttempt && form.controls.name.invalid">
+          Work order name is required.
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Status</label>
+        <ng-select
+          [items]="statusOptions"
+          bindLabel="label"
+          bindValue="value"
+          [clearable]="false"
+          [searchable]="false"
+          formControlName="status"
+        >
+          <ng-template ng-label-tmp let-item="item">
+            <app-status-badge [status]="resolveStatusValue(item)"></app-status-badge>
+          </ng-template>
+
+          <ng-template ng-option-tmp let-item="item">
+            <app-status-badge [status]="resolveStatusValue(item)"></app-status-badge>
+          </ng-template>
+        </ng-select>
+      </div>
+
+      <div class="field">
+        <label>End date</label>
+        <div class="date-input-wrap">
+          <input
+            type="text"
+            [value]="formatStructForInput(form.controls.endDate.value)"
+            readonly
+          />
+          <button type="button" aria-label="Toggle end date picker" (click)="toggleDatepicker('end')">
+            &#9662;
+          </button>
+
+          <div class="calendar-popup" *ngIf="openDatepicker === 'end'" (click)="$event.stopPropagation()">
+            <div class="calendar-popup-header">
+              <select
+                [ngModel]="endPickerView.month"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="onPickerMonthChange('end', $event)"
+              >
+                <option *ngFor="let month of monthOptions" [ngValue]="month.value">{{ month.label }}</option>
+              </select>
+
+              <select
+                [ngModel]="endPickerView.year"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="onPickerYearChange('end', $event)"
+              >
+                <option *ngFor="let year of getPickerYearOptions('end')" [ngValue]="year">{{ year }}</option>
+              </select>
+            </div>
+
+            <ngb-datepicker
+              [navigation]="'none'"
+              [displayMonths]="1"
+              [showWeekNumbers]="false"
+              [outsideDays]="'visible'"
+              [startDate]="{ year: endPickerView.year, month: endPickerView.month }"
+              (dateSelect)="onInlineDateSelect('end', $event)"
+            ></ngb-datepicker>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Start date</label>
+        <div class="date-input-wrap">
+          <input
+            type="text"
+            [value]="formatStructForInput(form.controls.startDate.value)"
+            readonly
+          />
+          <button type="button" aria-label="Toggle start date picker" (click)="toggleDatepicker('start')">
+            &#9662;
+          </button>
+
+          <div class="calendar-popup" *ngIf="openDatepicker === 'start'" (click)="$event.stopPropagation()">
+            <div class="calendar-popup-header">
+              <select
+                [ngModel]="startPickerView.month"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="onPickerMonthChange('start', $event)"
+              >
+                <option *ngFor="let month of monthOptions" [ngValue]="month.value">{{ month.label }}</option>
+              </select>
+
+              <select
+                [ngModel]="startPickerView.year"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="onPickerYearChange('start', $event)"
+              >
+                <option *ngFor="let year of getPickerYearOptions('start')" [ngValue]="year">{{ year }}</option>
+              </select>
+            </div>
+
+            <ngb-datepicker
+              [navigation]="'none'"
+              [displayMonths]="1"
+              [showWeekNumbers]="false"
+              [outsideDays]="'visible'"
+              [startDate]="{ year: startPickerView.year, month: startPickerView.month }"
+              (dateSelect)="onInlineDateSelect('start', $event)"
+            ></ngb-datepicker>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-error" *ngIf="showDateRangeError">End date must be on or after Start date.</div>
+      <div class="field-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+    </form>
+  </aside>
+</div>

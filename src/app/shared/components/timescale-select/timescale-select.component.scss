@@ -1,0 +1,28 @@
+@use "../../../../styles/variables" as *;
+
+:host {
+  display: inline-block;
+}
+
+.timescale-select-wrap {
+  width: 146px;
+}
+
+:host ::ng-deep .timescale-select.ng-select .ng-select-container {
+  min-height: 25px;
+  height: 25px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-light;
+  box-shadow: $shadow-soft;
+  padding: 0 4px;
+  font-size: 14px;
+  color: $text-strong;
+}
+
+:host ::ng-deep .timescale-select.ng-select .ng-value-container {
+  padding-left: 6px;
+}
+
+:host ::ng-deep .timescale-select.ng-select .ng-arrow-wrapper {
+  padding-right: 4px;
+}

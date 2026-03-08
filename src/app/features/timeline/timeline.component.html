@@ -1,0 +1,99 @@
+<div class="timeline-page">
+  <div class="timeline-top-strip">
+    <span class="brand-text">NAOLOGIC</span>
+  </div>
+
+  <div class="timeline-shell">
+    <app-timeline-header
+      [timescale]="selectedTimescale"
+      [timescaleOptions]="timescaleOptions"
+      (timescaleChange)="onTimescaleChange($event)"
+      (todayClicked)="onTodayRequested()"
+    ></app-timeline-header>
+
+    <div class="timeline-layout" *ngIf="viewModel$ | async as vm">
+      <app-work-center-column
+        class="work-center-panel"
+        [workCenters]="(workCenters$ | async) ?? []"
+        [hoveredWorkCenterId]="hoveredWorkCenterId"
+        (hoverChange)="onRowHoverChange($event)"
+      ></app-work-center-column>
+
+      <div
+        class="timeline-grid-scroll"
+        #timelineGridScroll
+        (wheel)="onTimelineWheel($event)"
+        (mousedown)="onTimelineMouseDown($event)"
+      >
+        <div
+          class="timeline-grid-canvas"
+          [style.width.px]="vm.timelineWidthPx"
+          [style.--column-count]="vm.columns.length"
+          [style.--timeline-right-pad.px]="vm.timelineRightPaddingPx"
+        >
+          <div
+            class="timeline-scale-header"
+            [style.gridTemplateColumns]="'repeat(' + vm.columns.length + ', 1fr)'"
+          >
+            <div class="scale-cell" *ngFor="let column of vm.columns; trackBy: trackByColumn">
+              {{ column.label }}
+            </div>
+          </div>
+
+          <div
+            class="current-day-line"
+            *ngIf="vm.currentDayLeftPercent !== null"
+            [style.left.%]="vm.currentDayLeftPercent"
+          ></div>
+
+          <div
+            class="current-month-pill"
+            *ngIf="selectedTimescale === 'month' && vm.currentMonthLeftPercent !== null"
+            [style.left.%]="vm.currentMonthLeftPercent"
+          >
+            Current month
+          </div>
+
+          <div
+            class="timeline-row"
+            *ngFor="let row of vm.rows; trackBy: trackByRow"
+            [class.is-highlighted]="isRowHovered(row.workCenter.docId)"
+            [style.--column-count]="vm.columns.length"
+            (click)="onTimelineRowClick(row.workCenter.docId, $event, vm)"
+            (mouseenter)="onRowHoverChange(row.workCenter.docId)"
+            (mouseleave)="onRowHoverChange(null)"
+            [attr.aria-label]="'Timeline row for ' + row.workCenter.data.name"
+          >
+            <app-work-order-bar
+              *ngFor="let rowOrder of row.orders; trackBy: trackByOrder"
+              [order]="rowOrder.order"
+              [leftPercent]="rowOrder.leftPercent"
+              [widthPercent]="rowOrder.widthPercent"
+              (editRequested)="onEditOrder($event)"
+              (deleteRequested)="onDeleteOrder($event)"
+            ></app-work-order-bar>
+
+            <button
+              *ngIf="isRowHovered(row.workCenter.docId) && row.orders.length === 0"
+              class="add-dates-pill"
+              type="button"
+            >
+              Click to add dates
+            </button>
+          </div>
+
+          <div class="timeline-grid-fill" [style.--column-count]="vm.columns.length"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-work-order-panel
+    [open]="panelOpen"
+    [mode]="panelMode"
+    [initialData]="panelInitialData"
+    [errorMessage]="panelErrorMessage"
+    (cancelled)="onPanelCancel()"
+    (submitted)="onPanelSubmit($event)"
+  ></app-work-order-panel>
+</div>

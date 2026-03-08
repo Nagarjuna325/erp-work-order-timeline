@@ -1,0 +1,17 @@
+<div class="order-actions" [class.is-open]="isOpen" (click)="$event.stopPropagation()">
+  <button
+    type="button"
+    class="menu-trigger"
+    (click)="toggleMenu($event)"
+    aria-label="Open order actions"
+    [attr.aria-expanded]="isOpen"
+    aria-haspopup="menu"
+  >
+    ...
+  </button>
+
+  <div class="menu-panel" *ngIf="isOpen" role="menu">
+    <button type="button" (click)="onEdit($event)">Edit</button>
+    <button type="button" (click)="onDelete($event)">Delete</button>
+  </div>
+</div>

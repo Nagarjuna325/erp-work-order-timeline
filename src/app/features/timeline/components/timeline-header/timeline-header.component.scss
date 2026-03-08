@@ -1,0 +1,77 @@
+@use "../../../../../styles/variables" as *;
+
+.timeline-header {
+  min-height: 98px;
+  padding: 24px 0 12px;
+}
+
+.title {
+  margin: 0;
+  color: $text-strong;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 34px;
+}
+
+.controls-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.timescale-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.label {
+  color: $text-muted;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.today-btn {
+  height: 30px;
+  border: 1px solid $border-light;
+  border-radius: $radius-sm;
+  background: $surface-white;
+  color: $text-strong;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.today-btn:hover {
+  background-color: $primary-blue-100;
+  border-color: rgba(170, 178, 220, 1);
+}
+
+@media (max-width: 1024px) {
+  .title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline-header {
+    min-height: 92px;
+    padding-top: 18px;
+  }
+
+  .title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .controls-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

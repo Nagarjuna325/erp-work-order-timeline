@@ -1,0 +1,26 @@
+<div
+  class="work-order-bar"
+  [class.is-compact]="isCompact"
+  [class.is-tiny]="isTiny"
+  [class.menu-open]="menuOpen"
+  [style.left.%]="leftPercent"
+  [style.width.%]="widthPercent"
+  (click)="$event.stopPropagation()"
+  [attr.title]="
+    order.data.name +
+    ' (' +
+    order.data.status +
+    ') ' +
+    order.data.startDate +
+    ' to ' +
+    order.data.endDate
+  "
+>
+  <span class="order-name" *ngIf="!isTiny">{{ order.data.name }}</span>
+  <app-status-badge *ngIf="!isTiny" [status]="order.data.status"></app-status-badge>
+  <app-order-actions-menu
+    (editClicked)="onEdit()"
+    (deleteClicked)="onDelete()"
+    (openStateChange)="onMenuStateChange($event)"
+  ></app-order-actions-menu>
+</div>

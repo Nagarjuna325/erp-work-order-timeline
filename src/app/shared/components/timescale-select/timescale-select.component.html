@@ -1,0 +1,12 @@
+<div class="timescale-select-wrap">
+  <ng-select
+    class="timescale-select"
+    [items]="options"
+    bindLabel="label"
+    bindValue="value"
+    [clearable]="false"
+    [searchable]="false"
+    [ngModel]="value"
+    (ngModelChange)="onValueChanged($event)"
+  ></ng-select>
+</div>

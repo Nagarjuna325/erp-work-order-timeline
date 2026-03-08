@@ -1,0 +1,31 @@
+$font-main: 'Circular-Std', sans-serif;
+
+$primary-blue: rgba(62, 64, 219, 1);
+$primary-blue-100: rgba(237, 238, 255, 1);
+$text-strong: rgba(3, 9, 41, 1);
+$text-muted: rgba(125, 137, 181, 1);
+$surface-white: rgba(255, 255, 255, 1);
+$surface-app: #f4f7fe;
+$grid-line: rgba(224, 228, 242, 1);
+$border-light: rgba(200, 207, 233, 0.5);
+
+$status-open: rgba(0, 176, 191, 1);
+$status-open-bg: rgba(222, 250, 255, 1);
+$status-progress: rgba(62, 64, 219, 1);
+$status-progress-bg: rgba(214, 216, 255, 1);
+$status-complete: rgba(55, 181, 106, 1);
+$status-complete-bg: rgba(222, 247, 221, 1);
+$status-blocked: rgba(177, 54, 0, 1);
+$status-blocked-bg: rgba(252, 238, 181, 1);
+
+$shadow-soft: 1px 2.5px 3px -1.5px rgba(200, 207, 233, 1);
+
+$layout-width-desktop: 1440px;
+$layout-height-desktop: 1024px;
+$top-strip-height: 50px;
+$sidebar-width: 380px;
+$row-height: 60px;
+$work-order-height: 38px;
+$status-pill-height: 22px;
+$radius-sm: 5px;
+$radius-md: 8px;

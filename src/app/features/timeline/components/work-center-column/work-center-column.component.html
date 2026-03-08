@@ -1,0 +1,13 @@
+<div class="work-center-column">
+  <div class="column-header">Work Center</div>
+
+  <div
+    class="work-center-row"
+    *ngFor="let workCenter of workCenters; trackBy: trackByWorkCenter"
+    [class.is-hovered]="hoveredWorkCenterId === workCenter.docId"
+    (mouseenter)="onRowEnter(workCenter.docId)"
+    (mouseleave)="onRowLeave()"
+  >
+    <span>{{ workCenter.data.name }}</span>
+  </div>
+</div>
